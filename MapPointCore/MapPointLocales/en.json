@@ -1,0 +1,21 @@
+{
+  "Щёлкните по непрозрачной части изображения.": "Click an opaque part of the image.",
+  "Выберите точку дальше от прозрачного края.": "Click farther from the transparent edge.",
+  "Уменьшите ремонт или щёлкните дальше от края.": "Reduce the repair radius or click farther from the edge.",
+  "Неизвестный способ выделения.": "Unknown selection mode.",
+  "Область не найдена. Попробуйте другую точку или измените настройки.": "No region found. Try another point or adjust the settings.",
+  "Область слишком мала.": "This region is too small.",
+  "Слишком сложная граница. Включите сглаживание или измените допуск.": "Boundary too complex. Enable smoothing or adjust the tolerance.",
+  "Некорректный SVG/XML: {}": "Invalid SVG/XML: {}",
+  "Не удалось преобразовать SVG: {}": "Could not convert SVG: {}",
+  "Выберите две существующие области": "Select two existing regions.",
+  "Перед объединением отмените разные преобразования областей.": "Undo differing transforms before merging.",
+  "Масштаб должен быть больше нуля": "Scale must be greater than zero.",
+  "Неизвестный формат координат: {}": "Unknown coordinate format: {}",
+  "Выберите область": "Select a region",
+  "Область": "Region",
+  "Для импорта SVG установите CairoSVG и системную библиотеку Cairo.": "Install CairoSVG and the system Cairo library to import SVG files.",
+  "Чёрный цвет исключён. Щёлкните по заливке или отключите «Исключать чёрный».": "Black is excluded. Click a fill or turn off Exclude black.",
+  "ЛКМ — выбрать   •   Shift + ЛКМ — объединить области   •   Ctrl + Z — отменить   •   Колесо — масштаб   •   ПКМ — двигать карту   •   F1 — помощь": "Click to select   •   Shift + click to merge regions   •   Ctrl + Z to undo   •   Scroll to zoom   •   Right-drag to pan   •   F1 for help",
+  "Сначала выберите область. Удерживая Shift, щёлкните по соседней. Чтобы переместить вершину, включите точки и перетащите её с Ctrl.": "Select a region first. Hold Shift and click a neighboring region. To move a vertex, show points and hold Ctrl while dragging it."
+}

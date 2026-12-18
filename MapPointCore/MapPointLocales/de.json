@@ -1,0 +1,21 @@
+{
+  "Щёлкните по непрозрачной части изображения.": "Klicken Sie auf einen undurchsichtigen Bildbereich.",
+  "Выберите точку дальше от прозрачного края.": "Klicken Sie weiter vom transparenten Rand entfernt.",
+  "Уменьшите ремонт или щёлкните дальше от края.": "Verringern Sie den Reparaturradius oder klicken Sie weiter vom Rand entfernt.",
+  "Неизвестный способ выделения.": "Unbekannter Auswahlmodus.",
+  "Область не найдена. Попробуйте другую точку или измените настройки.": "Kein Gebiet gefunden. Wählen Sie einen anderen Punkt oder ändern Sie die Einstellungen.",
+  "Область слишком мала.": "Dieses Gebiet ist zu klein.",
+  "Слишком сложная граница. Включите сглаживание или измените допуск.": "Grenze zu komplex. Aktivieren Sie die Glättung oder ändern Sie die Toleranz.",
+  "Некорректный SVG/XML: {}": "Ungültiges SVG/XML: {}",
+  "Не удалось преобразовать SVG: {}": "SVG-Konvertierung fehlgeschlagen: {}",
+  "Выберите две существующие области": "Wählen Sie zwei vorhandene Gebiete aus.",
+  "Перед объединением отмените разные преобразования областей.": "Machen Sie unterschiedliche Transformationen vor dem Zusammenführen rückgängig.",
+  "Масштаб должен быть больше нуля": "Der Maßstab muss größer als null sein.",
+  "Неизвестный формат координат: {}": "Unbekanntes Koordinatenformat: {}",
+  "Выберите область": "Gebiet auswählen",
+  "Область": "Gebiet",
+  "Для импорта SVG установите CairoSVG и системную библиотеку Cairo.": "Installieren Sie CairoSVG und die Systembibliothek Cairo für den SVG-Import.",
+  "Чёрный цвет исключён. Щёлкните по заливке или отключите «Исключать чёрный».": "Schwarz ist ausgeschlossen. Klicken Sie auf eine Fläche oder deaktivieren Sie „Schwarz ausschließen“.",
+  "ЛКМ — выбрать   •   Shift + ЛКМ — объединить области   •   Ctrl + Z — отменить   •   Колесо — масштаб   •   ПКМ — двигать карту   •   F1 — помощь": "Klick zum Auswählen   •   Umschalt + Klick zum Verbinden   •   Strg + Z zurück   •   Mausrad zum Zoomen   •   Rechts ziehen zum Verschieben   •   F1 Hilfe",
+  "Сначала выберите область. Удерживая Shift, щёлкните по соседней. Чтобы переместить вершину, включите точки и перетащите её с Ctrl.": "Zuerst eine Region auswählen. Bei gedrückter Umschalttaste auf die Nachbarregion klicken. Zum Verschieben eines Punkts die Punkte einblenden und den Punkt mit gedrückter Strg-Taste ziehen."
+}

@@ -1,0 +1,5 @@
+numpy>=1.24
+Pillow>=10.0
+PySide6-Essentials>=6.6
+scipy>=1.10
+CairoSVG>=2.7.1

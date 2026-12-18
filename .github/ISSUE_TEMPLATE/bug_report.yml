@@ -1,0 +1,23 @@
+name: Bug report
+description: Report a selection, installation or export issue
+body:
+  - type: input
+    id: version
+    attributes:
+      label: MapPoint version and operating system
+      placeholder: MapPoint 2.5.5, Windows 11 x64
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the selection mode, map size, file type and settings. Only attach material you can share publicly. Remove private data first.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what did you expect?
+    validations:
+      required: true

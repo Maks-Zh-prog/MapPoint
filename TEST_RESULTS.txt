@@ -1,0 +1,6 @@
+MapPoint 2.5.7
+Local verification environment: Linux, Python 3.12 and 3.13, PySide6 Essentials 6.12.1, Qt offscreen.
+Run python -m pytest -q in the folder containing main.py after installing the requirements and pytest.
+Coverage includes thick black borders, all-black input, downscaling, transparency, palette IDs, selection, export, the original opt-in black behavior, first-run English and saved language preferences.
+The GitHub workflow and Windows build require separate verification on their target runners.
+Qt virtual desktop checks: 1024x768 and 1280x720 at 100%, 1600x900 at 125%, 1920x1080 at 150%, 2560x1440 at 200%. Checked toolbars, coordinate panel, F11 and Esc.

@@ -1,0 +1,108 @@
+name: Test and build MapPoint
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        python: ['3.12', '3.13']
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libcairo2 libegl1 libgl1 libxkbcommon0 fonts-dejavu-core
+      - name: Run desktop and library tests
+        run: |
+          python -m pip install -r requirements.txt pytest
+          python -m pytest -q
+          python -m MapPoint --self-test
+      - name: Build and verify the standalone library
+        run: |
+          python -m pip wheel --no-deps --wheel-dir dist .
+          python -m pip install --no-deps dist/*.whl
+          cd "$RUNNER_TEMP"
+          python -I -m MapPointCore --version
+          python -I "$GITHUB_WORKSPACE/example_core.py"
+      - name: Save wheel
+        if: matrix.python == '3.12'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: MapPointCore-wheel
+          path: dist/*.whl
+          if-no-files-found: error
+
+  windows:
+    needs: tests
+    if: github.event.repository.private && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main'))
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - run: python -m pip install -r requirements-build.txt
+      - run: python scripts/build_desktop.py
+      - name: Save tested desktop folder
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: MapPoint-Windows-x64
+          path: dist/MapPoint/
+          if-no-files-found: error
+
+  portable:
+    needs: tests
+    if: github.event.repository.private && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main'))
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Build isolated Windows package
+        run: python scripts/portable/build.py
+      - name: Extract and launch the actual executable in a separate folder
+        shell: pwsh
+        run: |
+          $dest = Join-Path $env:RUNNER_TEMP "MapPoint Карта 257"
+          Expand-Archive -LiteralPath 'dist/MapPoint-2.5.7-Windows-x64-test.zip' -DestinationPath $dest
+          $exe = Join-Path $dest 'MapPoint/MapPoint.exe'
+          $env:PYTHONPATH = ''
+          $env:PYTHONHOME = ''
+          $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
+          $p = Start-Process -FilePath $exe -WorkingDirectory $env:RUNNER_TEMP -ArgumentList '--self-test' -PassThru
+          if (-not $p.WaitForExit(120000)) { throw "Windows self-test timed out" }
+          if ($p.ExitCode -ne 0) { throw "Windows self-test failed with code $($p.ExitCode)" }
+          Get-FileHash -Algorithm SHA256 'dist/MapPoint-2.5.7-Windows-x64-test.zip' | Format-List
+      - name: Save private Windows test package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: MapPoint-private-portable
+          path: dist/MapPoint-2.5.7-Windows-x64-test.zip
+          retention-days: 7
+          if-no-files-found: error
