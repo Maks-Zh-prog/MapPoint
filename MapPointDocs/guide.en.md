@@ -4,6 +4,8 @@ MapPoint traces colored areas and exports their coordinates. Processing runs loc
 
 ## 1. Install on Windows
 
+**Portable ZIP** — extract the whole folder and open **MapPoint.exe**. Keep the _internal folder beside the launcher. Python is included. The following instructions cover the source edition.
+
 Install 64-bit Python 3.12 or 3.13. Extract the entire ZIP into a new folder. Double-click **Start MapPoint.cmd**. The first start downloads dependencies. For manual setup, open PowerShell in the folder containing main.py and run the following commands.
 
 ```powershell

@@ -49,9 +49,27 @@ jobs:
           path: dist/*.whl
           if-no-files-found: error
 
+  library-sources:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 scripts/library_sources.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: MapPoint-library-sources
+          path: dist/*-library-sources.zip
+          if-no-files-found: error
+          retention-days: 14
+
   windows:
     needs: tests
-    if: github.event.repository.private && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main'))
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')))
     runs-on: windows-latest
     timeout-minutes: 25
     steps:
@@ -73,7 +91,7 @@ jobs:
 
   portable:
     needs: tests
-    if: github.event.repository.private && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main'))
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')))
     runs-on: windows-latest
     timeout-minutes: 25
     steps:
@@ -90,7 +108,7 @@ jobs:
         shell: pwsh
         run: |
           $dest = Join-Path $env:RUNNER_TEMP "MapPoint Карта 257"
-          Expand-Archive -LiteralPath 'dist/MapPoint-2.5.7-Windows-x64-test.zip' -DestinationPath $dest
+          Expand-Archive -LiteralPath 'dist/MapPoint-2.5.7-Windows-x64.zip' -DestinationPath $dest
           $exe = Join-Path $dest 'MapPoint/MapPoint.exe'
           $env:PYTHONPATH = ''
           $env:PYTHONHOME = ''
@@ -98,11 +116,11 @@ jobs:
           $p = Start-Process -FilePath $exe -WorkingDirectory $env:RUNNER_TEMP -ArgumentList '--self-test' -PassThru
           if (-not $p.WaitForExit(120000)) { throw "Windows self-test timed out" }
           if ($p.ExitCode -ne 0) { throw "Windows self-test failed with code $($p.ExitCode)" }
-          Get-FileHash -Algorithm SHA256 'dist/MapPoint-2.5.7-Windows-x64-test.zip' | Format-List
-      - name: Save private Windows test package
+          Get-FileHash -Algorithm SHA256 'dist/MapPoint-2.5.7-Windows-x64.zip' | Format-List
+      - name: Save verified Windows package
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: MapPoint-private-portable
-          path: dist/MapPoint-2.5.7-Windows-x64-test.zip
-          retention-days: 7
+          name: MapPoint-portable
+          path: dist/MapPoint-2.5.7-Windows-x64.zip
+          retention-days: 14
           if-no-files-found: error

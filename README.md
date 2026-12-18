@@ -1,15 +1,26 @@
+![MapPoint — trace map regions and export coordinates](MapPointDocs/banner.svg)
+
+[![Tests and Windows builds](https://github.com/Maks-Zh-prog/MapPoint/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/Maks-Zh-prog/MapPoint/actions/workflows/checks.yml)
+[![Windows x64 releases](https://img.shields.io/badge/Windows_x64-Releases-14655c)](https://github.com/Maks-Zh-prog/MapPoint/releases)
+[![License](https://img.shields.io/badge/License-personal_%26_educational_use-983e16)](LICENSE)
+
 # MapPoint 2.5.7
 
-Trace map regions, edit outline vertices and export coordinates for your own maps. MapPoint runs locally on your computer. The desktop editor includes the MapPointCore Python library.
+Turn colored regions on a scanned or digital map into editable outlines. Click a province, Shift-click its neighbor, then copy the vertices for JavaScript or export an interactive HTML map. MapPoint processes the image locally. The desktop editor includes the MapPointCore Python library.
 
 [English guide](MapPointDocs/guide.en.md) · [Руководство на русском](MapPointDocs/guide.ru.md) · [Deutsches Handbuch](MapPointDocs/guide.de.md) · [PDF](MapPointDocs/MapPoint_2_5_Guide.pdf)
 
-![MapPoint desktop with one fictional region selected and its coordinates visible](MapPointDocs/desktop.png)
+![Selection of Merevale, Shift-click on Redcliff and undo in the desktop app](MapPointDocs/selection.gif)
+
+[Full-size screenshot](MapPointDocs/desktop.png) · [Sample map](MapPointDocs/sample.png) · [Report a bug](https://github.com/Maks-Zh-prog/MapPoint/issues/new?template=bug_report.yml)
 
 ## Start on Windows
 
-- **Portable build** — if you have the Windows x64 package, extract the entire folder and open `MapPoint.exe`. Keep the `_internal` folder next to it.
+- **Portable build** — choose `MapPoint-2.5.7-Windows-x64.zip` under [Releases](https://github.com/Maks-Zh-prog/MapPoint/releases) when available. Extract the entire folder and open `MapPoint.exe`. Keep `_internal` beside it. Python is included. This build is unsigned.
+- **Before the first release** — use the source instructions below. Repository members can also download the **MapPoint-portable** artifact from a successful [build](https://github.com/Maks-Zh-prog/MapPoint/actions/workflows/checks.yml). Extract both ZIPs.
 - **Source code** — install 64-bit Python 3.12 or 3.13, extract the project and double-click `Start MapPoint.cmd`. On first use it downloads dependencies into a local `.venv` folder. This requires internet access.
+
+The sample PNG works offline. SVG import requires native Cairo. SVG export works without it.
 
 The language menu lists **English**, **RU**, then **Deutsch**. The first launch of 2.5.7 starts in English even after upgrading. The editor remembers your next choice.
 
@@ -24,13 +35,19 @@ On smaller screens, use **Settings** to show advanced tools and **Coordinates** 
 
 **Black borders** protects boundary lines during analysis. **Exclude black** keeps those lines out of the region list and exports. To select a black fill, clear **Exclude black** and repeat the analysis. Press F1 for the [quick reference](MapPointDocs/quick.en.md).
 
+## Example outputs
+
+The sample uses fictional place names. Coordinates start at the upper-left corner and increase to the right and down. With a tolerance of 3 pixels, [Merevale](MapPointDocs/examples/merevale.js) and [Redcliff](MapPointDocs/examples/redcliff.js) produce separate JavaScript arrays. The [JSON export after merging](MapPointDocs/examples/combined.json) includes the rest of the map and preserves contour rings.
+
+To request permission for other uses, [open a permission request](https://github.com/Maks-Zh-prog/MapPoint/issues/new?template=permission.yml). Include only information you can share publicly. A request does not grant permission.
+
 ## Русский
 
-Распакуйте архив полностью. В готовой сборке для Windows откройте `MapPoint.exe`. Для запуска из исходников установите 64-разрядный Python 3.12 или 3.13 и дважды нажмите `Start MapPoint.cmd`. При первом запуске для установки зависимостей нужен интернет. На верхней панели выберите **RU**. [Памятка](MapPointDocs/quick.ru.md)
+Готовые сборки появятся в [Releases](https://github.com/Maks-Zh-prog/MapPoint/releases). Распакуйте архив полностью. В готовой сборке для Windows откройте `MapPoint.exe`. Для запуска из исходников установите 64-разрядный Python 3.12 или 3.13 и дважды нажмите `Start MapPoint.cmd`. При первом запуске для установки зависимостей нужен интернет. На верхней панели выберите **RU**. [Памятка](MapPointDocs/quick.ru.md)
 
 ## Deutsch
 
-Entpacken Sie das gesamte Archiv. Öffnen Sie in der Windows-Version `MapPoint.exe`. Für den Quellcode installieren Sie Python 3.12 oder 3.13 (64 Bit) und starten Sie `Start MapPoint.cmd`. Beim ersten Start ist eine Internetverbindung erforderlich. Wählen Sie oben **Deutsch**. [Kurzanleitung](MapPointDocs/quick.de.md)
+Die Windows-Pakete finden Sie nach der Veröffentlichung unter [Releases](https://github.com/Maks-Zh-prog/MapPoint/releases). Entpacken Sie das gesamte Archiv. Öffnen Sie in der Windows-Version `MapPoint.exe`. Für den Quellcode installieren Sie Python 3.12 oder 3.13 (64 Bit) und starten Sie `Start MapPoint.cmd`. Beim ersten Start ist eine Internetverbindung erforderlich. Wählen Sie oben **Deutsch**. [Kurzanleitung](MapPointDocs/quick.de.md)
 
 ## Development
 

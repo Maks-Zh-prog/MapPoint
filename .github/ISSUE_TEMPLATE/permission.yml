@@ -1,0 +1,23 @@
+name: Permission request
+description: Ask the author about a use outside the personal and educational license.
+title: "[Permission] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues can become public. Do not include private contact details, contracts, credentials or confidential maps.
+        Wait for explicit written permission from the author before proceeding.
+  - type: input
+    id: version
+    attributes:
+      label: MapPoint version
+      placeholder: 2.5.7
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: Intended use, scope and duration
+      description: Explain how you intend to use, modify or distribute MapPoint or its output.
+    validations:
+      required: true

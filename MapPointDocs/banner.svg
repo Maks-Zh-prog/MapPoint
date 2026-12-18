@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="270" viewBox="0 0 1200 270" role="img" aria-label="MapPoint · Trace map regions and export coordinates">
+<defs>
+<pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#88d0bd" stroke-opacity=".16"/></pattern>
+<linearGradient id="back"><stop stop-color="#0e262e"/><stop offset="1" stop-color="#17484a"/></linearGradient>
+</defs>
+<rect width="1200" height="270" rx="18" fill="url(#back)"/>
+<rect width="1200" height="270" rx="18" fill="url(#grid)"/>
+<g transform="translate(48 67) scale(1.05)"><rect width="128" height="128" rx="28" fill="#103339"/>
+<path fill="#56cdc0" d="M17 37 49 24V98L17 111Z"/>
+<path fill="#238786" d="M49 24 79 37V111L49 98Z"/>
+<path fill="#acf1ce" d="M79 37 111 24V98L79 111Z"/>
+<path d="M24 89 49 63 71 75 98 50" fill="none" stroke="#103339" stroke-width="8" stroke-linejoin="round"/>
+<g fill="#fffdf3" stroke="#103339" stroke-width="5"><circle cx="25" cy="88" r="7"/><circle cx="49" cy="63" r="7"/><circle cx="71" cy="75" r="7"/></g>
+<circle fill="#ffb452" stroke="#103339" stroke-width="6" cx="98" cy="50" r="14"/>
+</g>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<text x="210" y="139" font-size="90" font-weight="bold" letter-spacing="-4" fill="#ffffff">Map<tspan fill="#87e6cc">Point</tspan></text>
+<text x="215" y="187" font-size="24" fill="#cfeae5">Trace map regions and export coordinates</text>
+</g>
+<g transform="translate(686 -44) scale(.57)" stroke-linejoin="round">
+<polygon points="274,126 290,133 310,134 337,152 385,167 395,190 420,202 429,214 433,239 419,257 419,271 413,280 414,288 422,294 415,362 430,375 437,397 432,406 417,406 408,412 342,408 313,422 293,442 255,448 241,435 237,416 198,387 187,366 147,333 141,315 108,284 105,266 160,229 193,223 203,209 220,201 233,184 258,177 267,137" fill="#1b434b" stroke="#529993" stroke-width="4"/>
+<polygon points="606,148 622,162 656,167 667,186 706,219 712,239 739,269 735,294 729,304 729,335 749,350 754,368 754,413 748,418 730,414 705,416 692,410 657,414 632,436 609,440 583,455 557,481 532,484 486,503 476,503 468,487 465,448 441,433 436,407 441,401 441,389 434,371 420,360 427,302 426,290 418,284 424,272 423,261 435,248 438,237 464,224 525,222 565,184 591,171" fill="#286c67" stroke="#94efd4" stroke-width="4"/>
+<circle cx="606" cy="148" r="7" fill="#d7fcec" stroke="#103339" stroke-width="4"/><circle cx="667" cy="186" r="7" fill="#d7fcec" stroke="#103339" stroke-width="4"/><circle cx="739" cy="269" r="7" fill="#d7fcec" stroke="#103339" stroke-width="4"/><circle cx="729" cy="335" r="7" fill="#d7fcec" stroke="#103339" stroke-width="4"/><circle cx="754" cy="413" r="7" fill="#d7fcec" stroke="#103339" stroke-width="4"/><circle cx="705" cy="416" r="7" fill="#d7fcec" stroke="#103339" stroke-width="4"/><circle cx="632" cy="436" r="14" fill="#ffb452" stroke="#103339" stroke-width="4"/><circle cx="557" cy="481" r="7" fill="#d7fcec" stroke="#103339" stroke-width="4"/><circle cx="476" cy="503" r="7" fill="#d7fcec" stroke="#103339" stroke-width="4"/><circle cx="441" cy="433" r="7" fill="#d7fcec" stroke="#103339" stroke-width="4"/><circle cx="441" cy="389" r="7" fill="#d7fcec" stroke="#103339" stroke-width="4"/><circle cx="427" cy="302" r="7" fill="#d7fcec" stroke="#103339" stroke-width="4"/><circle cx="424" cy="272" r="7" fill="#d7fcec" stroke="#103339" stroke-width="4"/><circle cx="438" cy="237" r="7" fill="#d7fcec" stroke="#103339" stroke-width="4"/><circle cx="565" cy="184" r="7" fill="#d7fcec" stroke="#103339" stroke-width="4"/>
+</g>
+</svg>

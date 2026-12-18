@@ -10,3 +10,6 @@ LICENSE text eol=lf
 *.pdf binary
 *.png binary
 *.jpg binary
+*.ico binary
+*.gif binary
+*.svg text eol=lf

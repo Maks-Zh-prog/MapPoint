@@ -11,9 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     args = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean",
-            "--name", "MapPoint", "--onedir", "--windowed", "--noupx",
+            "--name", "MapPoint", "--icon", str(ROOT/"MapPointDocs/MapPoint.ico"), "--onedir", "--windowed", "--noupx",
             "--specpath", "build", "--distpath", "dist"]
-    for folder in ("MapPoint/MapPointLocales", "MapPointCore/MapPointLocales", "MapPointDocs"):
+    for folder in ("MapPoint/MapPointLocales", "MapPointCore/MapPointLocales", "MapPointDocs", "LICENSES"):
         args += ["--add-data", f"{ROOT / folder}:{folder}"]
     for name in ("THIRD_PARTY_NOTICES.md", "LICENSE"):
         args += ["--add-data", f"{ROOT / name}:."]
@@ -24,6 +24,9 @@ def main():
     exe = target / ("MapPoint.exe" if os.name == "nt" else "MapPoint")
     for item in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
         shutil.copy2(ROOT/item, target/item)
+    shutil.copytree(ROOT/"LICENSES", target/"LICENSES", dirs_exist_ok=True)
+    if os.name == "nt":
+        shutil.copy2(Path(sys.base_prefix)/"LICENSE.txt", target/"LICENSES"/"CPython.txt")
     with tempfile.TemporaryDirectory() as test_dir:
         subprocess.run([str(exe), "--self-test"], cwd=test_dir,
                        env={**os.environ, "QT_QPA_PLATFORM": "offscreen"},

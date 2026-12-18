@@ -1,4 +1,4 @@
-"""Create a private Windows x64 test build on Linux with MinGW-w64 and Python 3.12."""
+"""Create a Windows x64 portable build with MinGW-w64 and Python 3.12."""
 import hashlib
 from pathlib import Path
 import shutil
@@ -55,8 +55,15 @@ def build():
             compiler = shutil.which('gcc')
         if not compiler:
             raise RuntimeError('MinGW-w64 compiler required')
+        windres = shutil.which("x86_64-w64-mingw32-windres") or shutil.which("windres")
+        if not windres:
+            raise RuntimeError("MinGW-w64 windres required")
+        resource = tmp/'launcher.o'
+        subprocess.run([windres,'-i',str(HERE/'launcher.rc'),'-O','coff','-o',str(resource),
+                        '--preprocessor='+compiler,'--preprocessor-arg=-E','--preprocessor-arg=-xc',
+                        '--preprocessor-arg=-DRC_INVOKED'],check=True,cwd=ROOT)
         subprocess.run([compiler,'-Wall','-O2','-s','-mwindows','-municode','-Wl,--no-insert-timestamp',
-                        '-o',str(folder/'MapPoint.exe'),str(HERE/'launcher.c')],check=True)
+                        '-o',str(folder/'MapPoint.exe'),str(HERE/'launcher.c'),str(resource)],check=True)
         with ZipFile(archive) as z:
             z.extractall(files)
         (files/'python312._pth').write_text('python312.zip\n.\nimport site\n',encoding='ascii')
@@ -74,9 +81,11 @@ def build():
         for f in ('THIRD_PARTY_NOTICES.md','LICENSE'):
             shutil.copyfile(ROOT/f,files/f)
             shutil.copyfile(ROOT/f,folder/f)
+        for dest in (folder,files):
+            shutil.copytree(ROOT/'LICENSES',dest/'LICENSES')
         shutil.copyfile(HERE/'start.py',files/'start.py')
-        shutil.copyfile(HERE/'TESTING.md',folder/'TESTING.md')
-        out = OUT/'MapPoint-2.5.7-Windows-x64-test.zip'
+        shutil.copyfile(HERE/'TESTING.md',folder/'START-HERE.md')
+        out = OUT/'MapPoint-2.5.7-Windows-x64.zip'
         with ZipFile(out,'w',ZIP_DEFLATED,compresslevel=5) as z:
             for f in sorted(folder.rglob('*')):
                 if f.is_file():

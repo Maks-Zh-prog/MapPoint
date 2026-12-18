@@ -98,6 +98,8 @@ class LanguageControls:
             content = (DOCS / f'{kind}.{language()}.md').read_text(encoding='utf-8')
             if kind=='license':
                 content += '\n\n---\n\n' + NOTICES.read_text(encoding='utf-8')
+                for filename in ("LGPL-3.0.txt", "GPL-3.0.txt", "SOURCES.txt"):
+                    content += "\n\n---\n\n## " + filename + "\n\n```\n" + (NOTICES.parent/"LICENSES"/filename).read_text(encoding="utf-8") + "\n```\n"
         except OSError as exc:
             QMessageBox.warning(self,tr('Не удалось открыть памятку'),str(exc))
             return
@@ -108,6 +110,9 @@ class LanguageControls:
         layout = QVBoxLayout(dialog)
         view = QTextBrowser()
         view.document().setDocumentMargin(18)
+        if kind == 'license':
+            view.setSearchPaths([str(NOTICES.parent)])
+            view.setOpenExternalLinks(True)
         view.setMarkdown(content)
         layout.addWidget(view)
         close = QPushButton(tr('Закрыть'))

@@ -5,7 +5,7 @@ body:
     id: version
     attributes:
       label: MapPoint version and operating system
-      placeholder: MapPoint 2.5.5, Windows 11 x64
+      placeholder: MapPoint 2.5.7, Windows 11 x64
     validations:
       required: true
   - type: textarea

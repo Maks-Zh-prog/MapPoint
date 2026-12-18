@@ -31,6 +31,7 @@ def test_license_viewer_and_upgrade(tmp_path):
                 body=dialog.findChild(QTextBrowser).toPlainText()
                 assert 'Juan Gestal' in body and 'Maks-Zh-prog' in body
                 assert 'MIT License' in body
+                assert 'GNU LESSER GENERAL PUBLIC LICENSE' in body and 'GNU GENERAL PUBLIC LICENSE' in body
                 assert 'MapPoint 2.5' in body
                 dialog.accept()
                 app.processEvents()

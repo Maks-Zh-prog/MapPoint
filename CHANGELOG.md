@@ -2,6 +2,10 @@
 
 ## 2.5.7
 
+- Add an application icon, recorded selection walkthrough and sample coordinate exports.
+- Bundle library notices and prepare matching source archives with SHA-256 checks.
+- Verify the portable launcher and desktop build on Windows without publishing releases.
+
 - Size the initial desktop window to the available work area. Compact toolbars on small displays.
 - Toggle advanced settings and coordinates independently. F11 toggles full screen, Esc exits it.
 - Allow scrolling when large fonts exceed the available panel space.

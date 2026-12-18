@@ -30,11 +30,13 @@ The build script replaces the generated MapPoint folder under dist. It checks th
 
 ## GitHub Actions
 
-The workflow runs the test suite on Linux with Python 3.12 and 3.13 and builds the library wheel. To request a Windows x64 artifact, use a private repository and select **Actions → Test and build MapPoint → Run workflow**, or push to its main branch. Both Windows jobs are restricted to private repositories. The additional portable job builds the launcher with MinGW-w64 and verifies the extracted archive on Windows. The workflow never publishes a release. The Windows build runs after the tests pass. Download `MapPoint-Windows-x64` and `MapPointCore-wheel` from the workflow run. The workflow has read-only repository permissions and creates no public release.
+Tests run on Linux with Python 3.12 and 3.13. After tests pass, pushes to main, tags beginning with v and manual runs build the Windows packages. The companion sources job verifies each dependency archive against LICENSES/SOURCES.txt. Pull requests run tests only. These jobs work in private and public repositories. Repository permissions are read-only. No job creates a release or changes visibility.
 
-## Release checklist
+## Preparing the release
 
-- Check versions in both packages, pyproject.toml, the launch script, guides and changelog.
-- Review the author profile, permission request channel and third-party notices. The canonical Russian agreement is in LICENSE. The two other translations are in MapPointDocs.
-- Test the Windows folder on a clean computer. Open the bundled sample map, then verify all three languages, selection, editing and export. Check the black exclusion switch in both states.
-- When ready to publish, attach the tested Windows folder as a ZIP and the standalone wheel to the matching GitHub release. Keep private maps and local configuration out of the repository.
+1. Check that the run matches the desired commit. Require both test jobs, both Windows jobs and the source archive job to pass.
+2. Extract the **MapPoint-portable** artifact once. Keep the inner ZIP intact. This is the build for users. The separate **MapPoint-Windows-x64** artifact is a PyInstaller comparison build for maintainers.
+3. Extract **MapPoint-library-sources** and **MapPointCore-wheel**. Keep the unmodified library source ZIP available alongside the Windows ZIP. The source addresses and SHA-256 values are in LICENSES/SOURCES.txt. To regenerate it, run `python scripts/library_sources.py`.
+4. Check the Windows ZIP checksum against the portable job log. Test the unsigned package as a standard Windows user without Python. Try opening the sample map, switching languages, Shift-click, Ctrl+Z, F11, copy, and export. Verify that native Cairo is documented as optional for SVG import.
+5. Check prior workflow logs and retained artifacts before changing visibility. Review the license, third-party notices and contact route. Verify that all public examples are safe to share.
+6. Only with the owner's approval, create the release for the verified commit using [the prepared notes](RELEASE_NOTES.md). Attach the Windows ZIP, library source ZIP, wheel and checksums. Confirm that the Releases link resolves before announcing it.

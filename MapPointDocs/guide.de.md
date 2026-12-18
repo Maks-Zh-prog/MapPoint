@@ -4,6 +4,8 @@ MapPoint zeichnet die Konturen farbiger Flächen nach und exportiert ihre Koordi
 
 ## 1. Installation unter Windows
 
+**Windows-ZIP** — das ganze Archiv entpacken und **MapPoint.exe** öffnen. Den Ordner _internal neben der EXE lassen. Python ist enthalten. Die folgenden Schritte gelten für den Quellcode.
+
 Installieren Sie Python 3.12 oder 3.13 (64 Bit). Entpacken Sie das Archiv in einen neuen Ordner und öffnen Sie **Start MapPoint.cmd** per Doppelklick. Beim ersten Start ist eine Internetverbindung erforderlich. Für die manuelle Einrichtung öffnen Sie PowerShell im Ordner mit main.py.
 
 ```powershell
