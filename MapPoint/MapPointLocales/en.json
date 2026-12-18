@@ -23,8 +23,6 @@
   "Допуск:": "Tolerance",
   "Масштаб (px):": "Size (px)",
   "Площадь буквы:": "Letter area",
-  "Все области · карта": "All regions · map",
-  "По цвету · клик": "Color · click",
   "Штриховка": "Hatching",
   "Выделение": "Selection",
   "Разница RGB": "RGB distance",
@@ -135,5 +133,11 @@
   "Настройки": "Settings",
   "Показать настройки текста, преобразования координат и исключаемых цветов": "Show text settings, coordinate transforms and ignored colors",
   "Координаты": "Coordinates",
-  "На весь экран · Esc для выхода": "Full screen · Esc to exit"
+  "На весь экран · Esc для выхода": "Full screen · Esc to exit",
+  "Все области": "All regions",
+  "По цвету": "By color",
+  "Щёлкните по нужному цвету на карте.": "Click a color on the map.",
+  "Щёлкните по заливке, чтобы выделить связную область похожего цвета.": "Click a fill to select a connected area of similar color.",
+  "Щёлкните внутри заштрихованной области.": "Click inside a hatched area.",
+  "Здесь появятся координаты контура. Shift + ЛКМ добавляет соседнюю область.": "Outline coordinates appear here. Shift + click adds a neighboring region."
 }

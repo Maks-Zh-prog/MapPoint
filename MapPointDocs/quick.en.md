@@ -1,12 +1,12 @@
-# English · MapPoint 2.5.7 quick reference
+# English · MapPoint 2.5.8 quick reference
 
 **Map with borders**
 
-Open image → All regions · map → Prepare regions → click inside a region. The outline coordinates appear on the right.
+Open image → All regions → Prepare regions → click inside a region. The outline coordinates appear on the right.
 
 **Single color fill**
 
-Select Color · click and click the fill. If the selection spills into a neighboring region, lower RGB distance. Try Repair 1 or 2 for a small break in a border.
+Click the By color tab beside Open image, then click a fill on the map. If the selection spills into a neighboring region, lower RGB distance. Try Repair 1 or 2 for a small break in a border.
 
 ## Controls
 

@@ -38,14 +38,16 @@ class LanguageControls:
             if widget not in (self.status,self.points_count_label,self.ignore_colors_label):
                 bind(widget.text(), widget.setText)
         for widget in self.centralWidget().findChildren(QLineEdit)+self.centralWidget().findChildren(QPlainTextEdit):
-            bind(widget.placeholderText(), widget.setPlaceholderText)
+            if widget is not self.coords_preview:
+                bind(widget.placeholderText(), widget.setPlaceholderText)
         for widget in self.centralWidget().findChildren(QSpinBox)+self.centralWidget().findChildren(QDoubleSpinBox):
             bind(widget.prefix(), widget.setPrefix)
             bind(widget.specialValueText(), widget.setSpecialValueText)
         for widget in self.centralWidget().findChildren(QWidget):
             bind(widget.toolTip(), widget.setToolTip)
         for index in range(self.method.count()):
-            bind(self.method.itemText(index),lambda text,i=index: self.method.setItemText(i,text))
+            bind(self.method.tabText(index), lambda text,i=index: self.method.setTabText(i,text))
+            bind(self.method.tabToolTip(index), lambda text,i=index: self.method.setTabToolTip(i,text))
         self.settings = QSettings('MapPoint','MapPoint')
         # Earlier builds also wrote defaults and imported legacy settings into
         # "language". Keep those untouched and persist only explicit choices.
@@ -74,21 +76,15 @@ class LanguageControls:
             if value == source and source.endswith(' '):
                 value = tr(source.rstrip())+' '
             setter(value)
-        self.method.setSizeAdjustPolicy(QComboBox.AdjustToContents)
+        self.update_method_hint()
         self.ignore_colors_label.setText(tr('Исключаемые цвета: ')+
             (', '.join('#%02X%02X%02X'%c for c in self.ignore_colors) or tr('нет')))
         self.points_count_label.setText(tr('Точек: 0'))
         self.update_coords_preview()
         if self.selected_component is not None:
             hint = self.points_count_label.text()
-        elif self.image_data is None:
-            hint = tr('Загрузите изображение')
-        elif self.canvas.direct:
-            hint = tr('Загрузите изображение и щёлкните внутри объекта. Shift + ЛКМ добавляет участок.')
-        elif self.result is not None:
-            hint = tr('Нажмите на объект для получения координат.')
         else:
-            hint = tr('Подготовьте области и щёлкните по нужной области.')
+            hint = self.selection_prompt()
         self.status.setText(hint)
         self.canvas.update()
 

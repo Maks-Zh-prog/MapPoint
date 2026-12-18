@@ -1,12 +1,12 @@
-# Deutsch · MapPoint 2.5.7 Kurzanleitung
+# Deutsch · MapPoint 2.5.8 Kurzanleitung
 
 **Karte mit Grenzen**
 
-„Bild öffnen“ → „Alle Gebiete · Karte“ → „Gebiete erkennen“ → in ein Gebiet klicken. Die Koordinaten der Kontur erscheinen rechts.
+„Bild öffnen“ → „Alle Gebiete“ → „Gebiete erkennen“ → in ein Gebiet klicken. Die Koordinaten der Kontur erscheinen rechts.
 
 **Einzelne Farbfläche**
 
-Wählen Sie „Farbe · Klick“ und klicken Sie in die Fläche. Wenn Nachbargebiete erfasst werden, verringern Sie den RGB-Abstand. Bei kleinen Lücken in einer Grenze versuchen Sie „Reparatur“ 1 oder 2.
+Wählen Sie neben „Bild öffnen“ den Reiter „Nach Farbe“ und klicken Sie in die Fläche. Wenn Nachbargebiete erfasst werden, verringern Sie den RGB-Abstand. Bei kleinen Lücken in einer Grenze versuchen Sie „Reparatur“ 1 oder 2.
 
 ## Steuerung
 

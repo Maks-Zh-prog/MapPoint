@@ -41,4 +41,4 @@ def test_no_automatic_publication():
     assert 'contents: read' in config and 'contents: write' not in config
     assert 'github.event.repository.private' not in config
     assert 'gh release create' not in config
-    assert 'MapPoint-2.5.7-Windows-x64.zip' in config
+    assert 'MapPoint-2.5.8-Windows-x64.zip' in config

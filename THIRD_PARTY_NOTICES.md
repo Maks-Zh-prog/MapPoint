@@ -28,7 +28,7 @@ SOFTWARE.
 
 MapPoint uses unmodified, dynamically linked Qt 6.12.1 libraries, PySide6 Essentials and Shiboken6 6.12.1 from The Qt Company and contributors under GNU LGPL version 3. CairoSVG 2.9.1 is included under LGPL version 3 or later. MapPoint's own terms do not limit your rights under the licenses of these components. You may replace the libraries with compatible modified versions and reverse engineer the application to debug those modifications.
 
-The Windows package includes [LGPL version 3](LICENSES/LGPL-3.0.txt) and [GPL version 3](LICENSES/GPL-3.0.txt). The accompanying source archive is named `MapPoint-2.5.7-library-sources.zip`. [Source locations and SHA-256 digests](LICENSES/SOURCES.txt) identify the exact upstream archives. PySide and Shiboken share the pyside-setup source tree. Qt Base includes Core, GUI, Widgets and Network. SVG, image formats and translations have separate source archives.
+The Windows package includes [LGPL version 3](LICENSES/LGPL-3.0.txt) and [GPL version 3](LICENSES/GPL-3.0.txt). The accompanying source archive is named `MapPoint-2.5.8-library-sources.zip`. [Source locations and SHA-256 digests](LICENSES/SOURCES.txt) identify the exact upstream archives. PySide and Shiboken share the pyside-setup source tree. Qt Base includes Core, GUI, Widgets and Network. SVG, image formats and translations have separate source archives.
 
 To test a compatible replacement, work on a copy of the extracted folder. Close MapPoint, replace the relevant DLLs or Python modules in `_internal/PySide6`, `_internal/shiboken6` or `_internal/cairosvg`, and restart the program. Keep file names, plug-in paths, x64 architecture and the Python 3.12 ABI compatible. The launcher does not enforce original library signatures.
 

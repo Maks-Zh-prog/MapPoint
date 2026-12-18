@@ -1,4 +1,4 @@
-# Deutsch · MapPoint 2.5.7 Handbuch
+# Deutsch · MapPoint 2.5.8 Handbuch
 
 MapPoint zeichnet die Konturen farbiger Flächen nach und exportiert ihre Koordinaten. Die Verarbeitung erfolgt lokal. Nach der Installation können Sie offline arbeiten.
 
@@ -18,10 +18,10 @@ Verwenden Sie später dieselbe Startdatei. Falls py fehlt, ersetzen Sie py -3 du
 
 ## 2. Erstes Gebiet auswählen
 
-Beim ersten Start nach dem Update ist Englisch eingestellt. Wählen Sie oben English, RU oder Deutsch. Ihre Wahl wird gespeichert. F1 öffnet die Kurzanleitung. Klicken Sie auf „Bild öffnen“. Beginnen Sie mit einer klaren PNG-Karte. Weitere Formate sind JPG, WebP, BMP, TIFF und SVG. Der SVG-Import benötigt CairoSVG und die native Cairo-Bibliothek. Falls der Import fehlschlägt, verwenden Sie eine PNG-Kopie. Der SVG-Export funktioniert ohne Cairo.
+Englisch ist voreingestellt. Ihre Sprachwahl bleibt bei Updates erhalten. Wählen Sie oben English, RU oder Deutsch. Ihre Wahl wird gespeichert. F1 öffnet die Kurzanleitung. Klicken Sie auf „Bild öffnen“. Beginnen Sie mit einer klaren PNG-Karte. Weitere Formate sind JPG, WebP, BMP, TIFF und SVG. Der SVG-Import benötigt CairoSVG und die native Cairo-Bibliothek. Falls der Import fehlschlägt, verwenden Sie eine PNG-Kopie. Der SVG-Export funktioniert ohne Cairo.
 
-- **Alle Gebiete · Karte**. Klicken Sie auf „Gebiete erkennen“. Warten Sie auf das Ergebnis und klicken Sie in ein Gebiet. „Farben“ bestimmt die Größe der Palette. Erhöhen Sie den Wert, wenn ähnliche Farbflächen verschmelzen. „Größe (px)“ begrenzt die längere Seite der Arbeitskopie. Bei dünnen Grenzen versuchen Sie 2400 statt 1600.
-- **Farbe · Klick**. Klicken Sie direkt in eine Farbfläche. MapPoint wählt die zusammenhängende Fläche um den Punkt aus. Beginnen Sie mit einem RGB-Abstand von 36. Verringern Sie ihn, wenn Nachbarfarben einbezogen werden. Erhöhen Sie ihn, wenn die Fläche zerfällt.
+- **Alle Gebiete**. Klicken Sie auf „Gebiete erkennen“. Warten Sie auf das Ergebnis und klicken Sie in ein Gebiet. „Farben“ bestimmt die Größe der Palette. Erhöhen Sie den Wert, wenn ähnliche Farbflächen verschmelzen. „Größe (px)“ begrenzt die längere Seite der Arbeitskopie. Bei dünnen Grenzen versuchen Sie 2400 statt 1600.
+- **Nach Farbe**. Klicken Sie direkt in eine Farbfläche. MapPoint wählt die zusammenhängende Fläche um den Punkt aus. Beginnen Sie mit einem RGB-Abstand von 36. Verringern Sie ihn, wenn Nachbarfarben einbezogen werden. Erhöhen Sie ihn, wenn die Fläche zerfällt.
 - **Schraffur**. Klicken Sie in eine Gruppe gleichartiger Striche. „Lücken“ steuert, wie benachbarte Teile verbunden werden.
 
 ## 3. Beschriftungen und Grenzen
@@ -42,4 +42,4 @@ Der Ursprung liegt oben links. X wächst nach rechts, Y nach unten. Für die Exp
 
 Wählen Sie rechts „Kontur (Eckpunkte)“ oder „Pixel (ganzes Gebiet)“ und anschließend das Format. Das Verschieben der Eckpunkte ändert die Kontur. Die Pixelmaske bleibt unverändert. „Koordinaten kopieren“ übernimmt auch bei gekürzter Vorschau alle Punkte. Mit „Zur Liste“ sammeln Sie mehrere Datensätze. Kopieren Sie die Liste vor dem Schließen.
 
-Die oberen Schaltflächen für SVG, JSON und HTML exportieren die berechneten Konturen. Bei „Alle Gebiete · Karte“ sind dies alle erkannten Gebiete. Bei aktiver Auswahl exportiert JS nur das ausgewählte Gebiet. JSON speichert die Ringe von Inseln und Aussparungen getrennt. HTML dient der Offline-Ansicht und stellt die Bearbeitungssitzung nicht wieder her. Speichern Sie vor einer neuen Analyse, einem Bildwechsel oder dem Beenden.
+Die oberen Schaltflächen für SVG, JSON und HTML exportieren die berechneten Konturen. Bei „Alle Gebiete“ sind dies alle erkannten Gebiete. Bei aktiver Auswahl exportiert JS nur das ausgewählte Gebiet. JSON speichert die Ringe von Inseln und Aussparungen getrennt. HTML dient der Offline-Ansicht und stellt die Bearbeitungssitzung nicht wieder her. Speichern Sie vor einer neuen Analyse, einem Bildwechsel oder dem Beenden.

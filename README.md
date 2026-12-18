@@ -4,7 +4,7 @@
 [![Windows x64 releases](https://img.shields.io/badge/Windows_x64-Releases-14655c)](https://github.com/Maks-Zh-prog/MapPoint/releases)
 [![License](https://img.shields.io/badge/License-personal_%26_educational_use-983e16)](LICENSE)
 
-# MapPoint 2.5.7
+# MapPoint 2.5.8
 
 Turn colored regions on a scanned or digital map into editable outlines. Click a province, Shift-click its neighbor, then copy the vertices for JavaScript or export an interactive HTML map. MapPoint processes the image locally. The desktop editor includes the MapPointCore Python library.
 
@@ -16,20 +16,20 @@ Turn colored regions on a scanned or digital map into editable outlines. Click a
 
 ## Start on Windows
 
-- **Portable build** — choose `MapPoint-2.5.7-Windows-x64.zip` under [Releases](https://github.com/Maks-Zh-prog/MapPoint/releases) when available. Extract the entire folder and open `MapPoint.exe`. Keep `_internal` beside it. Python is included. This build is unsigned.
+- **Portable build** — choose `MapPoint-2.5.8-Windows-x64.zip` under [Releases](https://github.com/Maks-Zh-prog/MapPoint/releases) when available. Extract the entire folder and open `MapPoint.exe`. Keep `_internal` beside it. Python is included. This build is unsigned.
 - **Before the first release** — use the source instructions below. Repository members can also download the **MapPoint-portable** artifact from a successful [build](https://github.com/Maks-Zh-prog/MapPoint/actions/workflows/checks.yml). Extract both ZIPs.
 - **Source code** — install 64-bit Python 3.12 or 3.13, extract the project and double-click `Start MapPoint.cmd`. On first use it downloads dependencies into a local `.venv` folder. This requires internet access.
 
 The sample PNG works offline. SVG import requires native Cairo. SVG export works without it.
 
-The language menu lists **English**, **RU**, then **Deutsch**. The first launch of 2.5.7 starts in English even after upgrading. The editor remembers your next choice.
+The language menu lists **English**, **RU**, then **Deutsch**. English is the default. The editor keeps your chosen language across updates.
 
 On smaller screens, use **Settings** to show advanced tools and **Coordinates** to toggle the side panel. Press **F11** for full screen and **Esc** to exit.
 
 ## Trace a region
 
 1. Open the [fictional sample map](MapPointDocs/sample.png) with **Open image**.
-2. Select **All regions · map** and click **Prepare regions**. Click the fill inside Merevale. For a single selection without preprocessing, use **Color · click**.
+2. Select **All regions** and click **Prepare regions**. Click the fill inside Merevale. For a single selection without preprocessing, use **By color**.
 3. Shift-click to combine regions. Ctrl-drag a vertex to edit the outline. Scroll to zoom and right-drag to pan.
 4. Save the coordinates or export SVG, JSON, JavaScript or interactive HTML. Results use the original image size. Save before closing the session.
 

@@ -1,4 +1,4 @@
-# MapPoint 2.5.7 · Windows x64 · portable edition
+# MapPoint 2.5.8 · Windows x64 · portable edition
 
 Extract the complete folder into a writable directory. Keep MapPoint.exe and _internal together. Double-click MapPoint.exe. Python is bundled. No installation or network connection is required for PNG or JPEG maps. SVG input needs native Cairo. SVG export is independent of Cairo. This build is unsigned.
 
@@ -18,4 +18,4 @@ In PowerShell, from the extracted folder, the following command prints the proce
 (Start-Process -FilePath '.\MapPoint.exe' -ArgumentList '--self-test' -Wait -PassThru).ExitCode
 ```
 
-Project license and Vectopix attribution are in the top-level folder. Component licenses and metadata are in _internal, including LICENSE.txt for CPython and the *.dist-info directories. See LICENSES for LGPL and GPL texts. Library sources are in the separate MapPoint-2.5.7-library-sources.zip package.
+Project license and Vectopix attribution are in the top-level folder. Component licenses and metadata are in _internal, including LICENSE.txt for CPython and the *.dist-info directories. See LICENSES for LGPL and GPL texts. Library sources are in the separate MapPoint-2.5.8-library-sources.zip package.

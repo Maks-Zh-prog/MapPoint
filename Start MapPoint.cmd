@@ -11,12 +11,12 @@ python -c "import sys; sys.exit(sys.version_info < (3,10) or sys.maxsize < 2**32
 python -m venv .venv || goto fail
 :check
 ".venv\Scripts\python.exe" -c "import sys; sys.exit(sys.version_info < (3,10) or sys.maxsize < 2**32)" || goto stale
-if not exist ".venv\MapPoint-2.5.7.ready" goto install
+if not exist ".venv\MapPoint-2.5.8.ready" goto install
 ".venv\Scripts\python.exe" -c "import numpy, scipy, PIL, PySide6.QtWidgets, PySide6.QtSvg" >nul 2>nul && goto run
 :install
 echo Installing MapPoint dependencies in the local .venv folder...
 ".venv\Scripts\python.exe" -m pip install -r requirements.txt || goto fail
-echo ok>".venv\MapPoint-2.5.7.ready"
+echo ok>".venv\MapPoint-2.5.8.ready"
 :run
 ".venv\Scripts\python.exe" main.py
 if errorlevel 1 goto fail

@@ -1,14 +1,16 @@
-# MapPoint 2.5.7 for Windows x64
+# MapPoint 2.5.8 for Windows x64
 
 Trace map regions from an image, adjust the vertices and export SVG, JSON, JavaScript or an interactive HTML map. English, Russian and German are included. Processing runs locally.
 
 ## Choose a download
 
-- **MapPoint-2.5.7-Windows-x64.zip** contains the desktop application and Python. Extract the entire ZIP into a new folder. Open **MapPoint.exe** and leave **_internal** beside it.
-- **mappointcore-2.5.7-py3-none-any.whl** is the standalone Python library for developers. The desktop app already includes it.
-- **MapPoint-2.5.7-library-sources.zip** contains the upstream Qt, PySide, Shiboken and CairoSVG source archives. These are optional for running the editor.
+- **MapPoint-2.5.8-Windows-x64.zip** contains the desktop application and Python. Extract the entire ZIP into a new folder. Open **MapPoint.exe** and leave **_internal** beside it.
+- **mappointcore-2.5.8-py3-none-any.whl** is the standalone Python library for developers. The desktop app already includes it.
+- **MapPoint-2.5.8-library-sources.zip** contains the upstream Qt, PySide, Shiboken and CairoSVG source archives. These are optional for running the editor.
 
 ## First map
+
+Choose **By color** beside **Open image** to trace a single fill with a click. For a full map, use **All regions**. The **Hatching** tab selects groups of strokes.
 
 Open `_internal/MapPointDocs/sample.png`, click **Prepare regions** and choose Merevale. Shift-click Redcliff to merge them. Press Ctrl+Z to undo, F11 for full screen or F1 for help. Save before closing the session.
 

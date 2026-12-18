@@ -85,7 +85,7 @@ def build():
             shutil.copytree(ROOT/'LICENSES',dest/'LICENSES')
         shutil.copyfile(HERE/'start.py',files/'start.py')
         shutil.copyfile(HERE/'TESTING.md',folder/'START-HERE.md')
-        out = OUT/'MapPoint-2.5.7-Windows-x64.zip'
+        out = OUT/'MapPoint-2.5.8-Windows-x64.zip'
         with ZipFile(out,'w',ZIP_DEFLATED,compresslevel=5) as z:
             for f in sorted(folder.rglob('*')):
                 if f.is_file():

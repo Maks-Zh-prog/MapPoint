@@ -31,7 +31,7 @@ for name in ['PySide6', 'MapPoint', 'cairosvg']:
 import MapPointCore as mp
 import numpy as np
 assert mp.select(np.full((20, 24, 4), 255, np.uint8), 3, 5).areas == [480]
-assert mp.__version__ == '2.5.7'
+assert mp.__version__ == '2.5.8'
 """
     subprocess.run([sys.executable, "-B", "-c", code], check=True)
 

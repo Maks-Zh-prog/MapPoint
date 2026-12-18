@@ -107,8 +107,8 @@ jobs:
       - name: Extract and launch the actual executable in a separate folder
         shell: pwsh
         run: |
-          $dest = Join-Path $env:RUNNER_TEMP "MapPoint Карта 257"
-          Expand-Archive -LiteralPath 'dist/MapPoint-2.5.7-Windows-x64.zip' -DestinationPath $dest
+          $dest = Join-Path $env:RUNNER_TEMP "MapPoint Карта 258"
+          Expand-Archive -LiteralPath 'dist/MapPoint-2.5.8-Windows-x64.zip' -DestinationPath $dest
           $exe = Join-Path $dest 'MapPoint/MapPoint.exe'
           $env:PYTHONPATH = ''
           $env:PYTHONHOME = ''
@@ -116,11 +116,11 @@ jobs:
           $p = Start-Process -FilePath $exe -WorkingDirectory $env:RUNNER_TEMP -ArgumentList '--self-test' -PassThru
           if (-not $p.WaitForExit(120000)) { throw "Windows self-test timed out" }
           if ($p.ExitCode -ne 0) { throw "Windows self-test failed with code $($p.ExitCode)" }
-          Get-FileHash -Algorithm SHA256 'dist/MapPoint-2.5.7-Windows-x64.zip' | Format-List
+          Get-FileHash -Algorithm SHA256 'dist/MapPoint-2.5.8-Windows-x64.zip' | Format-List
       - name: Save verified Windows package
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: MapPoint-portable
-          path: dist/MapPoint-2.5.7-Windows-x64.zip
+          path: dist/MapPoint-2.5.8-Windows-x64.zip
           retention-days: 14
           if-no-files-found: error

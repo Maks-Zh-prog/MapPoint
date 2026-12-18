@@ -1,5 +1,11 @@
 # MapPoint
 
+## 2.5.8
+
+- Show All regions, By color and Hatching side by side when the editor opens.
+- Show a color sample and click instructions for direct selections. Show palette size only for full-map processing.
+- Clarify in all three guides that an explicit language choice persists across updates.
+
 ## 2.5.7
 
 - Add an application icon, recorded selection walkthrough and sample coordinate exports.

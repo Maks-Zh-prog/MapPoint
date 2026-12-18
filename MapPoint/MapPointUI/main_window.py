@@ -74,6 +74,7 @@ class ClickWorker(QThread):
 
 
 from .languages import LanguageControls
+from .selection_tabs import SelectionTabs
 
 
 class MainWindow(LanguageControls, QMainWindow):
@@ -166,12 +167,21 @@ class MainWindow(LanguageControls, QMainWindow):
         for button in (self.svg_btn,self.json_btn,self.js_btn,self.html_btn):
             header.addWidget(button)
         layout.addLayout(header)
-        for widget in (
-            self.open_btn, self.run_btn,
-            QLabel("Цвета:"), self.colors,
-            QLabel("Допуск:"), self.tolerance,
-            QLabel("Масштаб (px):"), self.max_dim_spin,
-        ):
+        selection = QHBoxLayout()
+        selection.setSpacing(10)
+        self.method = SelectionTabs()
+        self.method_label = QLabel("Выделение")
+        self.method_label.setBuddy(self.method)
+        self.direct_hint = QLabel()
+        for widget in (self.open_btn, self.method_label, self.method,
+                       self.run_btn, self.direct_hint):
+            selection.addWidget(widget)
+        selection.addStretch()
+        layout.addLayout(selection)
+
+        self.colors_label = QLabel("Цвета:")
+        for widget in (self.colors_label, self.colors, QLabel("Допуск:"), self.tolerance,
+                       QLabel("Масштаб (px):"), self.max_dim_spin):
             bar.addWidget(widget)
         self.more = QCheckBox("Настройки")
         self.more.setToolTip("Показать настройки текста, преобразования координат и исключаемых цветов")
@@ -180,9 +190,6 @@ class MainWindow(LanguageControls, QMainWindow):
         self.full_btn = QPushButton("F11")
         self.full_btn.setToolTip("На весь экран · Esc для выхода")
         self.full_btn.setFixedWidth(54)
-        for option in (self.more,self.coords_toggle,self.full_btn):
-            bar.addWidget(option)
-        layout.addLayout(bar)
         self.extra = QWidget()
         advanced = QVBoxLayout(self.extra)
         advanced.setContentsMargins(0,0,0,0)
@@ -194,19 +201,12 @@ class MainWindow(LanguageControls, QMainWindow):
         analysis.addStretch()
         advanced.addLayout(analysis)
 
-        row = QHBoxLayout()
-        self.method = QComboBox()
-        for value,title in [('classic','Все области · карта'),('color','По цвету · клик'),
-                            ('hatch','Штриховка')]:
-            self.method.addItem(title,value)
-        row.addWidget(QLabel('Выделение'))
-        row.addWidget(self.method)
-        def spin(title,low,high,value):
+        def spin(title,low,high,value, target=bar):
             box = QSpinBox()
             box.setRange(low,high)
             box.setPrefix(title+' ')
             box.setValue(value)
-            row.addWidget(box)
+            target.addWidget(box)
             return box
         self.rgb = spin('Разница RGB',0,255,36)
         self.repair = spin('Ремонт',0,12,1)
@@ -214,21 +214,24 @@ class MainWindow(LanguageControls, QMainWindow):
         self.protect = QCheckBox('Чёрные границы')
         self.protect.setChecked(True)
         self.protect.setToolTip('Сохранять границы при уменьшении карты. В режиме «Все области» учитываются и тонкие линии, которые темнее заливки по обе стороны.')
-        row.addWidget(self.protect)
+        bar.addWidget(self.protect)
         self.exclude_black = QCheckBox('Исключать чёрный')
         self.exclude_black.setChecked(True)
         self.exclude_black.setToolTip('Границы разделяют области, но сами не выделяются и не экспортируются. После изменения повторите анализ.')
-        row.addWidget(self.exclude_black)
+        bar.addWidget(self.exclude_black)
         self.repair.setToolTip('Радиус закрытия мелких разрывов в рабочих пикселях. 0 отключает ремонт.')
-        self.spacing = spin('Макс. шаг',0,2000,0)
+        self.spacing = spin('Макс. шаг',0,2000,0, selection)
         self.spacing.setSpecialValueText('Только вершины')
         self.spacing.setToolTip('Максимальный шаг точек на прямых, в пикселях оригинала. 0 — только вершины.')
         self.show_nodes = QCheckBox('Точки')
         self.show_nodes.setChecked(True)
-        row.addWidget(self.show_nodes)
+        bar.addWidget(self.show_nodes)
         self.show_nodes.setToolTip('Ctrl + ЛКМ · переместить точку')
-        row.addStretch()
-        layout.addLayout(row)
+        bar.addStretch()
+        header.addWidget(self.full_btn)
+        for option in (self.more, self.coords_toggle):
+            bar.addWidget(option)
+        layout.addLayout(bar)
         self.tolerance.setToolTip('Упрощение контура. Меньше допуск — больше точек. Повторите выделение.')
         self._click_job = None
         self._classic_result = None
@@ -309,7 +312,7 @@ class MainWindow(LanguageControls, QMainWindow):
 
         self.coords_preview = QPlainTextEdit()
         self.coords_preview.setReadOnly(True)
-        self.coords_preview.setPlaceholderText(
+        self.classic_instructions = (
             "1. Загрузите карту\n"
             "2. Нажмите «Подготовить области»\n"
             "3. Кликните по нужной провинции — здесь появятся её координаты"
@@ -374,7 +377,7 @@ class MainWindow(LanguageControls, QMainWindow):
         self.html_btn.clicked.connect(self.save_html)
         self.canvas.seed.connect(self.click_select)
         self.canvas.moved.connect(self.move_node)
-        self.method.currentIndexChanged.connect(self.method_changed)
+        self.method.currentChanged.connect(self.method_changed)
         self.show_nodes.toggled.connect(self.toggle_nodes)
         self.method_changed()
         self.canvas.component_clicked.connect(self.select_component)
@@ -443,10 +446,24 @@ class MainWindow(LanguageControls, QMainWindow):
         if self.image_data is not None and not self.canvas.direct:
             self.status.setText(tr('Повторите подготовку областей, чтобы применить настройку.'))
 
+    def update_method_hint(self):
+        if self.canvas.direct:
+            self.direct_hint.setText(tr('Щёлкните по нужному цвету на карте.')
+                                     if self.method.currentData() == 'color'
+                                     else tr('Щёлкните внутри заштрихованной области.'))
+            instructions = self.direct_hint.text() + '\n' + tr('Здесь появятся координаты контура. Shift + ЛКМ добавляет соседнюю область.')
+        else:
+            instructions = tr(self.classic_instructions)
+        self.coords_preview.setPlaceholderText(instructions)
+
     def method_changed(self):
         mode = self.method.currentData()
         self.canvas.direct = mode!='classic'
         self.run_btn.setVisible(not self.canvas.direct)
+        self.colors_label.setVisible(not self.canvas.direct)
+        self.colors.setVisible(not self.canvas.direct)
+        self.direct_hint.setVisible(self.canvas.direct)
+        self.update_method_hint()
         self.spacing.setVisible(self.canvas.direct)
         self.rgb.setVisible(mode=='color')
         self.repair.setVisible(mode!='hatch')
@@ -465,8 +482,16 @@ class MainWindow(LanguageControls, QMainWindow):
             elif self.image_data is not None:
                 self.canvas.set_image(self.image_data.pixels)
             self.update_mask()
-        self.status.setText(tr('Загрузите изображение и щёлкните внутри объекта. Shift + ЛКМ добавляет участок.')
-                            if self.canvas.direct else tr('Подготовьте области и щёлкните по нужной области.'))
+        self.status.setText(self.selection_prompt())
+
+    def selection_prompt(self):
+        if self.image_data is None:
+            return tr('Загрузите изображение')
+        if self.canvas.direct:
+            return self.direct_hint.text()
+        if self._classic_result is not None:
+            return tr('Нажмите на объект для получения координат.')
+        return tr('Подготовьте области и щёлкните по нужной области.')
 
     def toggle_nodes(self, checked):
         self.canvas.markers = checked
@@ -575,7 +600,7 @@ class MainWindow(LanguageControls, QMainWindow):
             self.canvas.set_image(self.image_data.pixels)
             self.status.setText(
                 f"{self.image_data.width} × {self.image_data.height}. "
-                + (tr('Щёлкните внутри объекта.') if self.canvas.direct else tr('Нажмите «Подготовить области».')))
+                + (self.selection_prompt() if self.canvas.direct else tr('Нажмите «Подготовить области».')))
         except Exception as exc:
             QMessageBox.critical(self, tr('Ошибка загрузки'), str(exc))
 
@@ -836,7 +861,7 @@ class MainWindow(LanguageControls, QMainWindow):
         if rgb not in self.ignore_colors:
             self.ignore_colors.append(rgb)
         self.ignore_colors_label.setText(tr('Исключаемые цвета: ') + ", ".join("#%02X%02X%02X" % c for c in self.ignore_colors))
-        self.status.setText(tr('Цвет добавлен. Нажмите «Подготовить области», чтобы применить его при анализе.'))
+        self.status.setText(self.selection_prompt() if self.canvas.direct else tr('Цвет добавлен. Нажмите «Подготовить области», чтобы применить его при анализе.'))
 
     def remove_ignore_color(self):
         if self.ignore_colors:

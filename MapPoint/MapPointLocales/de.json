@@ -23,8 +23,6 @@
   "Допуск:": "Toleranz",
   "Масштаб (px):": "Größe (px)",
   "Площадь буквы:": "Zeichenfläche",
-  "Все области · карта": "Alle Gebiete · Karte",
-  "По цвету · клик": "Farbe · Klick",
   "Штриховка": "Schraffur",
   "Выделение": "Auswahl",
   "Разница RGB": "RGB-Abstand",
@@ -135,5 +133,11 @@
   "Настройки": "Optionen",
   "Показать настройки текста, преобразования координат и исключаемых цветов": "Text, Koordinatentransformationen und ausgeschlossene Farben anzeigen",
   "Координаты": "Koordinaten",
-  "На весь экран · Esc для выхода": "Vollbild · Esc zum Beenden"
+  "На весь экран · Esc для выхода": "Vollbild · Esc zum Beenden",
+  "Все области": "Alle Gebiete",
+  "По цвету": "Nach Farbe",
+  "Щёлкните по нужному цвету на карте.": "Klicken Sie auf eine Farbe in der Karte.",
+  "Щёлкните по заливке, чтобы выделить связную область похожего цвета.": "Klicken Sie in eine Fläche, um ein zusammenhängendes Gebiet ähnlicher Farbe auszuwählen.",
+  "Щёлкните внутри заштрихованной области.": "Klicken Sie in eine schraffierte Fläche.",
+  "Здесь появятся координаты контура. Shift + ЛКМ добавляет соседнюю область.": "Hier erscheinen die Konturkoordinaten. Umschalt + Klick fügt ein Nachbargebiet hinzu."
 }

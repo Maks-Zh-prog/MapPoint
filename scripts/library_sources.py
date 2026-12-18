@@ -7,7 +7,7 @@ import tempfile
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'dist' / 'MapPoint-2.5.7-library-sources.zip'
+OUT = ROOT / 'dist' / 'MapPoint-2.5.8-library-sources.zip'
 
 
 def assemble(cache, download=False):

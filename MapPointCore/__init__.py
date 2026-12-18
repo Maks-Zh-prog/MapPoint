@@ -13,7 +13,7 @@ from .MapPointExport.json_export import export_json
 from .MapPointExport.html_export import export_html
 from .api import select_file, vectorize_file, save, pick
 
-__version__ = "2.5.7"
+__version__ = "2.5.8"
 __all__ = [
     "ImageData", "VectorizationResult", "SelectionLayer", "load_image", "resize_image",
     "select", "vectorize", "select_file", "vectorize_file", "pick", "save",
